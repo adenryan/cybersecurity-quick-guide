@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cybersecurity Quick Guide 網絡保安快速指南</title><style>
+:root{--navy:#14183a;--navy2:#1d2350;--cyan:#9ff0f2;--teal:#17b5c9;--lime:#b6f23a;--orange:#f6a93b;--ink:#10223a}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:"Segoe UI",Arial,"Microsoft JhengHei","PingFang TC",sans-serif;background:var(--navy);color:#fff;line-height:1.5}
+a{color:inherit}:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--lime);color:#000;padding:8px 14px;z-index:99}.skip:focus{left:8px}
+header.bar{position:sticky;top:0;z-index:50;background:rgba(20,24,58,.96);backdrop-filter:blur(6px);border-bottom:1px solid #2c3470}
+#prog{height:5px;background:#2c3470}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--lime));transition:width .1s}
+nav{display:flex;gap:6px;align-items:center;padding:8px 20px;overflow-x:auto}
+nav b{margin-right:10px;white-space:nowrap;color:var(--cyan)}
+nav a{white-space:nowrap;text-decoration:none;padding:8px 14px;border-radius:20px;font-size:14px;min-height:40px;display:inline-flex;align-items:center;border:1px solid transparent}
+nav a:hover{background:#2c3470}nav a[aria-current=true]{background:var(--teal);color:#08243a;font-weight:700}
+main{max-width:1100px;margin:auto;padding:0 20px 60px}
+section{padding:48px 0 20px}
+.hero{text-align:center;padding:50px 20px;margin-top:24px;border-radius:24px;background:linear-gradient(135deg,#17b5c9,var(--cyan));color:#0b1530}
+.hero h1{margin:0;font-size:clamp(30px,5vw,52px)}.hero h2{margin:6px 0 14px;font-size:clamp(24px,4vw,40px);font-weight:600}
+.hero p{max-width:760px;margin:auto;font-size:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.kpi{background:var(--navy2);border-radius:16px;padding:16px;text-align:center;color:#fff}.kpi strong{display:block;font-size:34px;color:var(--lime)}
+h3.t{font-size:clamp(22px,3vw,30px);margin:0 0 6px}.sub{color:var(--cyan);margin:0 0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip,.ctl{font:inherit;cursor:pointer;border:2px solid var(--teal);background:transparent;color:#fff;padding:9px 16px;border-radius:22px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--teal);color:#08243a;font-weight:700}
+.ctl{border-color:var(--lime);color:var(--lime);margin-left:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.card{background:linear-gradient(135deg,#a8f3f5,#c9fbfb);color:var(--ink);border-radius:26px 26px 26px 8px;overflow:hidden}
+.card[hidden]{display:none}
+.card>button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;min-height:76px}
+.card>button:focus-visible{outline:3px solid var(--navy);outline-offset:-5px}
+.num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--lime);color:#0b1530;font-weight:900;font-size:22px;display:grid;place-items:center}
+.ic{flex:none;width:34px;height:34px;stroke:#0e6f86;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ttl{flex:1}.ttl b{display:block;font-size:15px;letter-spacing:.3px}.ttl span{font-size:15px;font-weight:600}
+.chev{flex:none;transition:transform .25s;font-size:20px}.card.open .chev{transform:rotate(180deg)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s}.card.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}.in{padding:2px 20px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.in ol{margin:0;padding-left:22px;font-size:14.5px}.in li{margin:4px 0}.in h4{margin:0 0 4px;font-size:12px;color:#0e6f86;letter-spacing:1px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch}
+.step{position:relative;background:var(--navy2);border:2px solid var(--teal);border-radius:16px;padding:16px;margin-right:26px;text-align:left;color:#fff;font:inherit;cursor:pointer;min-height:130px}
+.step:last-child{margin-right:0}.step:not(:last-child)::after{content:"➜";position:absolute;right:-30px;top:50%;transform:translateY(-50%);color:var(--lime);font-size:22px}
+.step[aria-pressed=true],.step:hover{background:var(--teal);color:#08243a}
+.step b{display:block;font-size:17px;color:var(--lime)}.step[aria-pressed=true] b,.step:hover b{color:#08243a}
+.step em{font-style:normal;display:block;margin-top:8px;font-size:13px}
+.fdet{margin-top:16px;background:var(--navy2);border-left:5px solid var(--orange);padding:14px 18px;border-radius:10px;min-height:56px}
+table{width:100%;border-collapse:collapse;background:var(--navy2);border-radius:14px;overflow:hidden;font-size:14.5px}
+caption{text-align:left;padding:0 0 10px;color:var(--cyan)}
+th{background:var(--teal);color:#08243a;text-align:left;padding:12px}td{padding:11px 12px;border-top:1px solid #2c3470;vertical-align:top}
+td:first-child{color:var(--lime);font-weight:800}tr:hover td{background:#252c62}
+td .zh{display:block;color:var(--cyan);margin-top:3px}
+.callout{margin-top:34px;background:var(--orange);color:#1c1200;border-radius:18px 40px 18px 40px;padding:22px 26px;font-weight:800;font-size:clamp(17px,2.4vw,22px)}
+.callout span{display:block;margin-top:4px}
+.hk{display:flex;gap:20px;align-items:center;margin-top:30px;background:#fff;color:#14183a;border-radius:18px;padding:20px 24px;text-decoration:none;flex-wrap:wrap}
+.hk:hover{box-shadow:0 0 0 4px var(--teal)}.hk svg{width:56px;height:56px}.hk small{display:block;color:#456}.hk .go{margin-left:auto;background:var(--navy);color:#fff;padding:10px 18px;border-radius:22px}
+@media(max-width:900px){.grid,.in{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr 1fr;gap:26px 0}.step:nth-child(2)::after{display:none}.step{margin-right:26px}.step:nth-child(2n){margin-right:0}table{font-size:13.5px}}
+@media(min-width:601px) and (max-width:900px){.grid{grid-template-columns:1fr 1fr}.in{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.step{margin:0 0 26px}.step::after{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content 跳至內容</a>
+<header class="bar"><div id="prog" role="progressbar" aria-label="Reading progress 閱讀進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<nav aria-label="Chapter menu 章節選單"><b>HKCERT</b>
+<a href="#intro">1 Overview 概覽</a><a href="#priorities">2 11 Priorities 十一項要點</a><a href="#lifecycle">3 Lifecycle 生命周期</a><a href="#summary">4 Summary 摘要表</a><a href="#hkcert">5 HKCERT</a></nav></header>
+<main id="main">
+<section id="intro" aria-labelledby="h1" style="padding-top:0"><div class="hero"><h1 id="h1">Cybersecurity Quick Guide</h1><h2>網絡保安快速指南</h2>
+<p>Eleven actions for executives to reduce cyber risk across the connected ecosystem.<br>供管理層參考的十一項行動，降低整體互連生態的網絡風險。</p></div>
+<div class="kpis"><div class="kpi"><strong>11</strong>Priorities 要點</div><div class="kpi"><strong>4</strong>Prevent 預防</div><div class="kpi"><strong>4</strong>Govern 管治</div><div class="kpi"><strong>3</strong>Respond &amp; Recover 應變復原</div></div></section>
+<section id="priorities" aria-labelledby="h2"><h3 class="t" id="h2">11 Priorities 十一項要點</h3><p class="sub">Press a box to reveal actions. 按下方格查看行動項目。</p>
+<div class="chips" role="group" aria-label="Filter by theme 按主題篩選"><button class="chip" aria-pressed="true" data-f="All">All 全部</button><button class="chip" aria-pressed="false" data-f="Prevent">Prevent 預防</button><button class="chip" aria-pressed="false" data-f="Govern">Govern 管治</button><button class="chip" aria-pressed="false" data-f="Respond">Respond &amp; Recover 應變復原</button><button class="ctl" id="tog" aria-pressed="false">Expand all 全部展開</button></div>
+<div class="grid" id="grid"></div>
+<div class="callout" role="note">PROTECT THE ENTIRE CONNECTED ECOSYSTEM—NOT JUST INDIVIDUAL SYSTEMS.<span>全面保護相互連接的數碼生態，而非只保護個別系統。</span></div></section>
+<section id="lifecycle" aria-labelledby="h3"><h3 class="t" id="h3">Risk Lifecycle 風險生命周期</h3><p class="sub">Select a stage to see mapped priorities. 選擇階段查看對應要點。</p>
+<div class="flow" id="flow"></div><div class="fdet" id="fdet" aria-live="polite"></div></section>
+<section id="summary" aria-labelledby="h4"><h3 class="t" id="h4">Executive Summary 摘要表</h3>
+<table><caption>Priority, theme and key action 要點、主題及重點行動</caption><thead><tr><th scope="col">#</th><th scope="col">Priority 要點</th><th scope="col">Theme 主題</th><th scope="col">Key action 重點行動</th></tr></thead><tbody id="tb"></tbody></table></section>
+<section id="hkcert" aria-labelledby="h5"><h3 class="t" id="h5">Source 資料來源</h3>
+<a class="hk" href="https://www.hkcert.org/" target="_blank" rel="noopener" aria-label="HKCERT, Hong Kong Computer Emergency Response Team Coordination Centre — open hkcert.org in a new tab">
+<svg viewBox="0 0 64 64" fill="none" stroke="#c8202f" stroke-width="3" aria-hidden="true"><circle cx="32" cy="32" r="22"/><path d="M10 32h44M32 10c-14 14-14 30 0 44M32 10c14 14 14 30 0 44"/></svg>
+<div><b style="font-size:22px">HKCERT</b><small>Hong Kong Computer Emergency Response Team Coordination Centre<br>香港網絡安全事故協調中心</small></div><span class="go">hkcert.org ↗</span></a></section>
+</main>
+<script>
+const D=[["MAP & REDUCE EXPOSURE", "資產盤點及減少攻擊面", "Prevent", "M11 11m-7 0a7 7 0 1014 0 7 7 0 10-14 0M16 16l5 5", ["Scan for exposed assets.", "Assign owners.", "Close unused entry points."], ["定期進行外部攻擊面探索與漏洞掃描", "跟進無指定負責人的資產", "關閉未使用的入口點"]], ["PROTECT ACCOUNTS & CREDENTIALS", "身份、憑證及特權存取安全", "Prevent", "M6 11V8a6 6 0 1112 0v3M5 11h14v10H5z", ["Enable MFA.", "Enforce least privilege.", "Revoke unused accounts and keys."], ["啟用多重身分驗證 (MFA)", "落實最小權限原則", "並移除閒置帳戶"]], ["SECURE APPS & APIS", "安全應用程式及 API", "Prevent", "M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14", ["Check permissions on every API request.", "Rate-limit requests.", "Validate uploads."], ["逐一核查 API 請求的身分驗證及授權", "採用速率限制", "並驗證上傳檔案"]], ["ASSIGN ACCOUNTABILITY", "管治、問責及風險排序", "Govern", "M12 3a4 4 0 100 8 4 4 0 000-8M4 21c0-5 4-7 8-7s8 2 8 7", ["Name a lead.", "Maintain a risk register.", "Set deadlines for high-risk fixes."], ["指定問責高層", "維持風險登記冊", "並訂立高風險項目的修補期限"]], ["PATCH & VERIFY", "漏洞、修補及修補後驗證", "Prevent", "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4", ["Patch actively exploited flaws first.", "Retest.", "Check for persistent access."], ["優先修補正被利用的漏洞", "覆測", "並搜尋持久存取機制"]], ["LIMIT DATA EXPOSURE", "資料最小化、保護及存取控制", "Prevent", "M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0zM4 12c0 2 16 2 16 0", ["Delete unneeded data securely.", "Encrypt sensitive data.", "Restrict bulk exports."], ["安全刪除不再需要的資料", "加密敏感資料", "並限制批量匯出"]], ["MANAGE SUPPLIER & CLOUD RISK", "第三方及雲端風險管理", "Govern", "M7 18a4 4 0 010-8 5 5 0 019-1 4 4 0 011 9z", ["Assess suppliers.", "Review access.", "Set incident reporting deadlines."], ["評估供應商", "覆核存取權限", "並在合約訂明事故通報時限"]], ["SECURE THE SOFTWARE SUPPLY CHAIN", "開源及軟件供應鏈安全", "Govern", "M12 3l9 5-9 5-9-5zM3 13l9 5 9-5", ["Use trusted package sources.", "Monitor dependencies for vulnerabilities."], ["只使用可信套件來源", "並持續監察依賴組件的漏洞"]], ["DETECT & RESPOND EARLY", "日誌、監察及及早偵測", "Respond", "M12 3l10 18H2zM12 10v5M12 18v.5", ["Centralise logs.", "Alert on unusual activity.", "Assign out-of-hours responders."], ["集中保存日誌", "監察異常活動", "並指定負責人跟進警報，包括非辦公時間"]], ["TEST BACKUP & RECOVERY", "韌性、備份及復原", "Respond", "M4 12a8 8 0 0114-5l2-2v6h-6l2.5-2.5A5 5 0 107 12M4 12", ["Keep an isolated backup.", "Test restoration of critical services."], ["維持受紀錄及適當隔離的備份", "並定期測試關鍵服務能否還原"]], ["GOVERN YOUR USE OF AI", "管控機構自身使用人工智能", "Govern", "M6 8h12v10H6zM12 4v4M9 13h.01M15 13h.01", ["Log outbound calls to external LLMs.", "Flag unapproved AI services."], ["追蹤並記錄外部大型語言模型 (LLM) 的對外連線", "偵測未經批准使用 AI 服務的情況"]]];const $=s=>document.querySelector(s);
+const TH={Prevent:'預防',Govern:'管治',Respond:'應變及復原'};
+const grid=$('#grid');
+D.forEach((d,i)=>{const c=document.createElement('div');c.className='card';c.dataset.t=d[2];
+c.innerHTML=`<button type="button" aria-expanded="false" aria-controls="p${i}" id="b${i}"><span class="num" aria-hidden="true">${i+1}</span>
+<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d[3]}"/></svg>
+<span class="ttl"><b>${d[0]}</b><span>${d[1]}</span></span><span class="chev" aria-hidden="true">▾</span></button>
+<div class="body" id="p${i}" role="region" aria-labelledby="b${i}"><div><div class="in"><div><h4>ACTIONS</h4><ol>${d[4].map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h4>行動項目</h4><ol>${d[5].map(x=>`<li>${x}</li>`).join('')}</ol></div></div></div></div>`;
+grid.appendChild(c);c.firstElementChild.onclick=()=>set(c,!c.classList.contains('open'))});
+function set(c,o){c.classList.toggle('open',o);c.firstElementChild.setAttribute('aria-expanded',o)}
+const cards=[...document.querySelectorAll('.card')];
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));cards.forEach(c=>c.hidden=!(b.dataset.f=='All'||c.dataset.t==b.dataset.f))});
+$('#tog').onclick=e=>{const o=e.target.getAttribute('aria-pressed')!='true';e.target.setAttribute('aria-pressed',o);e.target.textContent=o?'Collapse all 全部收合':'Expand all 全部展開';cards.forEach(c=>set(c,o))};
+const F=[['Prevent','預防','Reduce attack surface, secure access, patch.','縮減攻擊面、保護存取、修補漏洞。'],['Govern','管治','Accountability, suppliers, supply chain, AI.','問責、供應商、供應鏈及 AI。'],['Respond','應變','Detect early and respond out of hours.','及早偵測並於非辦公時間應變。'],['Respond','復原','Test backups and restore critical services.','測試備份並還原關鍵服務。']];
+const fl=$('#flow');F.forEach((f,i)=>{const b=document.createElement('button');b.className='step';b.type='button';b.setAttribute('aria-pressed','false');
+b.innerHTML=`<b>${i+1}. ${i==3?'Recover':f[0]} ${f[1]}</b><em>${f[2]}<br>${f[3]}</em>`;
+b.onclick=()=>{fl.querySelectorAll('.step').forEach(x=>x.setAttribute('aria-pressed',x===b));
+const m=i==3?[9]:i==2?[8]:D.map((d,k)=>d[2]==f[0]?k:-1).filter(k=>k>=0);
+$('#fdet').innerHTML='<b>Priorities 要點: </b>'+m.map(k=>`#${k+1} ${D[k][0]} / ${D[k][1]}`).join(' · ')};fl.appendChild(b)});
+$('#fdet').textContent='Select a stage above. 請選擇上方階段。';
+$('#tb').innerHTML=D.map((d,i)=>`<tr><td>${i+1}</td><td><b>${d[0]}</b><span class="zh">${d[1]}</span></td><td>${d[2]==='Respond'?'Respond &amp; Recover':d[2]}<span class="zh">${TH[d[2]]}</span></td><td>${d[4].join(' ')}<span class="zh">${d[5].join('；')}。</span></td></tr>`).join('');
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash));
+function upd(){const h=document.documentElement,p=scrollY/(h.scrollHeight-innerHeight)*100||0;const bar=$('#prog');bar.firstElementChild.style.width=p+'%';bar.setAttribute('aria-valuenow',Math.round(p));
+let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<200)cur=i});links.forEach((a,i)=>a.setAttribute('aria-current',i==cur))}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+</script></body></html>
